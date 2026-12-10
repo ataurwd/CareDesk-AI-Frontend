@@ -72,9 +72,16 @@ export function MessageBubble({
             <RichText text={message.text} />
           )}
         </div>
-        {message.appointment && (
-          <AppointmentCard card={message.appointment} text={text} actionable={isLast} onAction={onAction} />
-        )}
+        {message.appointments?.map((card, i) => (
+          <AppointmentCard
+            key={`${card.status}-${card.appointment.reference ?? card.appointment.date}-${i}`}
+            card={card}
+            text={text}
+            // Only the newest card of the latest message offers buttons.
+            actionable={isLast && i === (message.appointments?.length ?? 0) - 1}
+            onAction={onAction}
+          />
+        ))}
       </div>
     </div>
   );

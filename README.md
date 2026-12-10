@@ -1,8 +1,8 @@
 # CareDesk AI — Frontend
 
 The web app for **CareDesk AI**, an AI front-desk assistant for a (fictional) clinic in Dhaka.
-Patients chat in English, Bangla or Banglish to find doctors, check prices and book
-appointments; clinic staff manage everything from an admin panel.
+Patients chat in English, Bangla or Banglish to find doctors, check prices, and book, look up,
+move or cancel appointments; clinic staff manage everything from an admin panel.
 
 **Backend & AI agent:** [CareDesk-AI-backend](https://github.com/ataurwd/CareDesk-AI-backend)
 (FastAPI, Gemini, MongoDB) — architecture, evaluation results and the deploy guide live there.
@@ -24,7 +24,8 @@ appointments; clinic staff manage everything from an admin panel.
 ## Features
 
 - **Streaming chat** — reads the backend's Server-Sent Events over `fetch()`: live tool status
-  ("Checking free appointment times…"), reply text, appointment cards with Confirm / Change,
+  ("Checking free appointment times…"), reply text, appointment cards (booking, found,
+  reschedule and cancel — each with its own Confirm / Keep buttons),
   and a red emergency banner with click-to-call 999. Available as a full page (`/chat`) and as
   a floating widget on every page; the chat survives a page reload.
 - **Bangla / English UI** toggle (the assistant itself replies in whatever language you write).

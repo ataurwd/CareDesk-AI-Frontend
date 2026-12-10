@@ -80,7 +80,7 @@ export function useChat(text: ChatText) {
                 setToolLabel(event.data.label);
                 break;
               case "appointment":
-                update((m) => ({ ...m, appointment: event.data }));
+                update((m) => ({ ...m, appointments: [...(m.appointments ?? []), event.data] }));
                 break;
               case "emergency":
                 update((m) => ({ ...m, emergency: true }));

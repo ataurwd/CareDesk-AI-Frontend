@@ -145,3 +145,34 @@ test("admin requires login and shows the dashboard", async ({ page }) => {
   await expect(page.getByText("Clinic information")).toBeVisible();
   await expect(page.getByText("cardiology doctor ke ke ache?")).toBeVisible();
 });
+
+test("existing appointment can be found and a cancellation confirmed", async ({ page }) => {
+  const found = { ...APPOINTMENT, reference: "SC-1A2B3C", status: "confirmed" };
+  await mockApi(page, "/api/chat", (route) =>
+    route.fulfill({
+      status: 200,
+      headers: { ...CORS, "content-type": "text/event-stream" },
+      body: sse([
+        ["start", { session_id: "e2e-session-0003" }],
+        ["meta", { intent: "appointment", lang: "en" }],
+        ["tool_status", { tool: "find_my_appointments", label: "Looking up your appointments…" }],
+        ["appointment", { status: "found", appointment: found }],
+        ["appointment", { status: "cancel_proposed", appointment: found }],
+        ["token", { text: "Your appointment is on Saturday at 10:00 AM. Cancel it?" }],
+        ["done", { session_id: "e2e-session-0003", intent: "appointment", lang: "en",
+          text: "Your appointment is on Saturday at 10:00 AM. Cancel it?", tools_used: ["find_my_appointments"] }],
+      ]),
+    }),
+  );
+  await page.goto("/chat");
+  await page.getByLabel("Ask about doctors, schedules, fees or tests…").fill("I want to cancel my appointment");
+  await page.keyboard.press("Enter");
+
+  const log = page.getByRole("log");
+  await expect(log.getByText("Your appointment", { exact: true })).toBeVisible();
+  await expect(log.getByText("Cancel this appointment?")).toBeVisible();
+  await expect(log.getByText("SC-1A2B3C").first()).toBeVisible();
+  // Only the newest card has buttons.
+  await expect(log.getByRole("button", { name: "Yes, cancel it" })).toHaveCount(1);
+  await expect(log.getByRole("button", { name: "Keep it" })).toBeVisible();
+});

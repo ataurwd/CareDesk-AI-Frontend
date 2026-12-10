@@ -19,10 +19,21 @@ export interface AppointmentSummary {
   phone: string;
   reference?: string;
   status?: string;
+  /** Old date/time of a rescheduled appointment, e.g. "Saturday, 2027-01-09 11:00". */
+  previous?: string;
 }
 
+export type AppointmentCardStatus =
+  | "proposed"
+  | "booked"
+  | "found"
+  | "cancel_proposed"
+  | "cancelled"
+  | "reschedule_proposed"
+  | "rescheduled";
+
 export interface AppointmentCardData {
-  status: "proposed" | "booked";
+  status: AppointmentCardStatus;
   appointment: AppointmentSummary;
 }
 
@@ -43,7 +54,7 @@ export interface ChatMessage {
   pending?: boolean;
   error?: boolean;
   emergency?: boolean;
-  appointment?: AppointmentCardData;
+  appointments?: AppointmentCardData[];
 }
 
 export interface HistoryResponse {
