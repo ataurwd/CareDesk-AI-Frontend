@@ -65,7 +65,7 @@ async function DoctorDirectory({ searchParams }: { searchParams: PageProps<"/doc
           </Chip>
           {specialties.map((s) => (
             <Chip key={s.specialty} active={specialty === s.specialty} href={href({ specialty: s.specialty, day })}>
-              {s.label} <span className="opacity-70">· {s.doctor_count}</span>
+              {s.label} <span aria-hidden>·</span> {s.doctor_count}
             </Chip>
           ))}
         </div>
