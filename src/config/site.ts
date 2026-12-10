@@ -8,8 +8,9 @@ export const siteConfig = {
   emergencyNumber: "999",
   address: "House 27, Road 11, Dhanmondi, Dhaka 1209",
   nav: [
-    { label: "Services", href: "/#services" },
     { label: "Doctors", href: "/doctors" },
+    { label: "Chat assistant", href: "/chat" },
+    { label: "Services", href: "/#services" },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Contact", href: "/#contact" },
   ],

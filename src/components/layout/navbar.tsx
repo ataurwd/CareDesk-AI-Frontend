@@ -27,10 +27,21 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Link href="/doctors" className={buttonVariants({ size: "sm" })}>
+        <Link href="/chat?q=I%20want%20to%20book%20an%20appointment" className={buttonVariants({ size: "sm" })}>
           Book appointment
         </Link>
       </div>
+      <nav aria-label="Main (mobile)" className="flex gap-5 overflow-x-auto border-t border-border px-6 py-2.5 md:hidden">
+        {siteConfig.nav.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="shrink-0 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

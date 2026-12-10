@@ -53,11 +53,11 @@ export default function HomePage() {
             in Bangla or English, any time of day.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/doctors" className={buttonVariants({ size: "lg" })}>
-              Find a doctor
+            <Link href="/chat" className={buttonVariants({ size: "lg" })}>
+              Chat with the assistant
             </Link>
-            <Link href="#how-it-works" className={buttonVariants({ variant: "secondary", size: "lg" })}>
-              How it works
+            <Link href="/doctors" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+              Find a doctor
             </Link>
           </div>
         </div>

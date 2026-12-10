@@ -1,4 +1,5 @@
-import { Clock3 } from "lucide-react";
+import { Clock3, Sparkles } from "lucide-react";
+import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -49,6 +50,14 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
             <span className="text-muted-foreground"> · follow-up {formatBdt(doctor.follow_up_fee)}</span>
           </p>
         </div>
+
+        <Link
+          href={`/chat?q=${encodeURIComponent(`I want to book an appointment with ${doctor.name}. When is the next free slot?`)}`}
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary-soft px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+        >
+          <Sparkles className="size-4" aria-hidden />
+          Ask AI to book
+        </Link>
       </CardContent>
     </Card>
   );
